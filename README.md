@@ -1,7 +1,7 @@
 # LAFVIN Four-Color E-Paper Examples
 
-This repository contains examples for the LAFVIN 2.9-inch (128 x 296) black, 
-white, yellow, and red e-paper modules.
+This repository contains examples for the LAFVIN 1.54-inch (200 x 200) black,
+white, yellow, and red e-paper module.
 
 Supported platforms:
 
@@ -17,8 +17,6 @@ Pi and ESP32 GPIO use 3.3 V logic; never apply 5 V directly to those GPIO pins.
 
 ## Arduino wiring
 
-The default Arduino configuration is shared by both display sizes.
-
 | E-paper pin | Arduino pin |
 | --- | --- |
 | VCC | Module-rated supply |
@@ -30,10 +28,7 @@ The default Arduino configuration is shared by both display sizes.
 | RST | D5 |
 | BUSY | D4 |
 
-Change the pin macros or `EPD_SPI_FREQUENCY` in the matching file:
-
-- `EPD154_4C/Arduino/EPD154_4C/BoardConfig.h`
-- `EPD290_4C/Arduino/EPD290_4C/BoardConfig.h`
+Change the pin macros or `EPD_SPI_FREQUENCY` in the [Arduino BoardConfig.h](Arduino/EPD154_4C/BoardConfig.h).
 
 The default SPI frequency is 4 MHz. On boards with fixed hardware SPI pins,
 `SPI.begin()` still uses the board's hardware SCK and MOSI pins; changing only
@@ -41,7 +36,8 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 
 ## ESP32-S3 wiring
 
-`EPD_BOARD_ESP32_S3` is the default profile.
+Open [EPD154_4C.ino](ESP32/ESP32S3/EPD154_4C/EPD154_4C.ino) in Arduino IDE
+and select your ESP32-S3 board.
 
 | E-paper pin | ESP32-S3 GPIO |
 | --- | --- |
@@ -56,6 +52,9 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 
 ## Classic ESP32 wiring
 
+Open [EPD154_4C.ino](ESP32/ESP32/EPD154_4C/EPD154_4C.ino) in Arduino IDE
+and select your ESP32 board.
+
 | E-paper pin | ESP32 GPIO |
 | --- | --- |
 | VCC | Module-rated supply |
@@ -67,22 +66,11 @@ the SCK or MOSI macros does not reroute that hardware peripheral.
 | RST | GPIO19 |
 | BUSY | GPIO21 |
 
-To select the classic ESP32 profile, change:
+Both ESP32 examples use a 4 MHz SPI clock. Edit the pin macros or `EPD_SPI_FREQUENCY`
+in the configuration for your board:
 
-```cpp
-#define EPD_BOARD_PROFILE EPD_BOARD_ESP32_S3
-```
-
-to:
-
-```cpp
-#define EPD_BOARD_PROFILE EPD_BOARD_ESP32_CLASSIC
-```
-
-The ESP32 pin profiles and 4 MHz SPI frequency are defined in:
-
-- `EPD154_4C/ESP32/EPD154_4C/BoardConfig.h`
-- `EPD290_4C/ESP32/EPD290_4C/BoardConfig.h`
+- [ESP32 BoardConfig.h](ESP32/ESP32/EPD154_4C/BoardConfig.h)
+- [ESP32-S3 BoardConfig.h](ESP32/ESP32S3/EPD154_4C/BoardConfig.h)
 
 Individual `EPD_*_PIN` macros may also be supplied by the build configuration.
 
@@ -104,15 +92,9 @@ GPIO numbers use BCM numbering. Both the C and Python examples use SPI0 CE0.
 The default SPI frequency is 4 MHz.
 
 For the C examples, edit the pin constants, `SPI_BUS`, `SPI_CHANNEL`, or
-`SPI_SPEED_HZ` in:
+`SPI_SPEED_HZ` in [DEV_Config.c](RPI/c/lib/Config/DEV_Config.c).
 
-- `EPD154_4C/RPI/c/lib/Config/DEV_Config.c`
-- `EPD290_4C/RPI/c/lib/Config/DEV_Config.c`
-
-For the Python examples, edit the corresponding values in:
-
-- `EPD154_4C/RPI/python/lib/lafvin_epd/epdconfig.py`
-- `EPD290_4C/RPI/python/lib/lafvin_epd/epdconfig.py`
+For the Python examples, edit the corresponding values in [epdconfig.py](RPI/python/lib/lafvin_epd/epdconfig.py).
 
 MOSI, SCLK, and hardware chip select are assigned by the selected Raspberry Pi
 SPI bus and channel. To move from CE0 to CE1, update `SPI_CHANNEL` as well as
@@ -121,9 +103,9 @@ may be changed directly.
 
 ## SPI frequency summary
 
-| Platform | 1.54-inch | 2.9-inch | Setting |
-| --- | --- | --- | --- |
-| Arduino | 4 MHz | 4 MHz | `EPD_SPI_FREQUENCY` |
-| ESP32 / ESP32-S3 | 4 MHz | 4 MHz | `EPD_SPI_FREQUENCY` |
-| Raspberry Pi C | 4 MHz | 4 MHz | `SPI_SPEED_HZ` |
-| Raspberry Pi Python | 4 MHz | 4 MHz | `SPI_SPEED_HZ` |
+| Platform | Frequency | Setting |
+| --- | --- | --- |
+| Arduino | 4 MHz | `EPD_SPI_FREQUENCY` |
+| ESP32 / ESP32-S3 | 4 MHz | `EPD_SPI_FREQUENCY` |
+| Raspberry Pi C | 4 MHz | `SPI_SPEED_HZ` |
+| Raspberry Pi Python | 4 MHz | `SPI_SPEED_HZ` |
